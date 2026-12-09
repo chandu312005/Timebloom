@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Bloom</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <img
+        src="../images/Time Bloom_ Plan, Organize, Achieve.png"
+        alt="Time Bloom - Plan, Organize, Achieve"
+    >
+</header>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2>Time Bloom</h2>
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#tasks">My Tasks</a>
+            <a href="#calendar">Calendar</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <h2>My Dashboard</h2>
+        </header>
+
+        <section class="welcome">
+            <h1>Welcome to Time Bloom!</h1>
+            <p>Plan . Organize. Achieve</p>
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel" id="calendar">
+                <div class="calendar-header">
+                    <button onclick="changeMonth(-1)">❮</button>
+                    <h2 id="monthYear">December 2026</h2>
+                    <button onclick="changeMonth(1)">❯</button>
+                </div>
+                <div class="calendar" id="calendarDays">
+                <div class="weekday">Sun</div>
+                <div class="weekday">Mon</div>
+                <div class="weekday">Tue</div>
+                <div class="weekday">Wed</div>
+                <div class="weekday">Thu</div><div class="weekday">Fri</div>
+                <div class="weekday">Sat</div><div></div><div></div><button class="date">1</button><button class="date">2</button><button class="date">3</button><button class="date">4</button><button class="date">5</button><button class="date">6</button><button class="date">7</button><button class="date">8</button><button class="date">9</button><button class="date">10</button><button class="date">11</button><button class="date">12</button><button class="date">13</button><button class="date">14</button><button class="date">15</button><button class="date">16</button><button class="date">17</button><button class="date">18</button><button class="date">19</button><button class="date">20</button><button class="date">21</button><button class="date">22</button><button class="date">23</button><button class="date">24</button><button class="date">25</button><button class="date">26</button><button class="date">27</button><button class="date">28</button><button class="date">29</button><button class="date">30</button><button class="date">31</button></div>
+                <button type="button" class="add-task-button" onclick="openModal()" aria-haspopup="dialog" aria-controls="taskModal">Add Task</button>
+            </div>
+
+            <div class="panel" id="tasks">
+                <h2>All Tasks</h2>
+                <div id="taskList"></div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- Add Task Modal -->
+<div class="modal" id="taskModal" style="display: none;">
+    <div class="modal-content">
+        <h2>Create New Task</h2>
+
+        <form id="taskForm">
+            <label>Task Name</label>
+            <input type="text" id="taskName" placeholder="Enter task name" required="">
+
+            <label>Date</label>
+            <input type="date" id="taskDate" required="">
+
+            <label>Time</label>
+            <input type="time" id="taskTime" required="">
+
+            <label>Duration</label>
+            <select id="taskDuration">
+                <option value="1">1 Hour</option>
+                <option value="2">2 Hours</option>
+                <option value="3">3 Hours</option>
+                <option value="4">4 Hours</option>
+                <option value="5">5 Hours</option>
+            </select>
+
+            <div class="modal-buttons">
+                <button type="submit">Save Task</button>
+                <button type="button" class="cancel" onclick="closeModal()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let currentDate = new Date();
+    let selectedDate = getTodayDate();
+
+    let tasks = JSON.parse(localStorage.getItem("timeBloomTasks")) || [];
+
+    function getTodayDate() {
+        const today = new Date();
+        return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    }
+
+    function saveTasks() {
+        localStorage.setItem("timeBloomTasks", JSON.stringify(tasks));
+    }
+
+    function renderCalendar() {
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+
+        document.getElementById("monthYear").innerText =
+            currentDate.toLocaleString("default", {
+                month: "long",
+                year: "numeric"
+            });
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const totalDays = new Date(year, month + 1, 0).getDate();
+
+        const calendar = document.getElementById("calendarDays");
+        calendar.innerHTML = "";
+
+        ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+            .forEach(day => {
+                const div = document.createElement("div");
+                div.className = "weekday";
+                div.innerText = day;
+                calendar.appendChild(div);
+            });
+
+        for (let i = 0; i < firstDay; i++) {
+            calendar.appendChild(document.createElement("div"));
+        }
+
+        for (let day = 1; day <= totalDays; day++) {
+            const date = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+            const button = document.createElement("button");
+            button.className = "date";
+            button.innerText = day;
+            const isPastDate = date < getTodayDate();
+
+            if (date === selectedDate) {
+                button.classList.add("selected");
+            }
+
+            if (isPastDate) {
+                button.classList.add("past-date");
+                button.disabled = true;
+            }
+
+            button.onclick = () => {
+                if (isPastDate) {
+                    return;
+                }
+
+                selectedDate = date;
+                renderCalendar();
+                renderTasks();
+            };
+
+            calendar.appendChild(button);
+        }
+    }
+
+    function changeMonth(direction) {
+        currentDate.setMonth(currentDate.getMonth() + direction);
+        renderCalendar();
+    }
+
+    function renderTasks() {
+        const taskList = document.getElementById("taskList");
+        taskList.innerHTML = "";
+
+        if (tasks.length === 0) {
+            taskList.innerHTML = "<p class='empty'>No tasks created yet.</p>";
+            return;
+        }
+
+        tasks.forEach(task => {
+            const div = document.createElement("div");
+            div.className = "task-card";
+
+            const title = document.createElement("span");
+            title.textContent = task.name;
+
+            if (task.completed) {
+                title.classList.add("completed");
+            }
+
+            const details = document.createElement("small");
+            details.textContent = `${task.date} | ${task.time} | ${task.duration} hour(s)`;
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = task.completed;
+
+            checkbox.onchange = () => {
+                task.completed = checkbox.checked;
+                saveTasks();
+                renderTasks();
+            };
+
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.className = "delete-task";
+            deleteButton.textContent = "🗑️";
+            deleteButton.setAttribute("aria-label", `Delete task: ${task.name}`);
+            deleteButton.onclick = () => deleteTask(task);
+
+            const actions = document.createElement("div");
+            actions.className = "task-actions";
+            actions.append(checkbox, deleteButton);
+
+            const info = document.createElement("div");
+            info.append(title, details);
+
+            div.append(info, actions);
+            taskList.appendChild(div);
+        });
+    }
+
+    function deleteTask(taskToDelete) {
+        if (!confirm(`Delete "${taskToDelete.name}"?`)) {
+            return;
+        }
+
+        const taskIndex = tasks.indexOf(taskToDelete);
+        if (taskIndex !== -1) {
+            tasks.splice(taskIndex, 1);
+            saveTasks();
+            renderCalendar();
+            renderTasks();
+        }
+    }
+
+    function openModal() {
+        document.getElementById("taskModal").style.display = "flex";
+        document.getElementById("taskDate").value = selectedDate;
+    }
+
+    function closeModal() {
+        document.getElementById("taskModal").style.display = "none";
+    }
+
+    document.getElementById("taskForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const taskDate = document.getElementById("taskDate").value;
+        if (taskDate < getTodayDate()) {
+            alert("Tasks cannot be assigned to past dates. Tasks can only be scheduled for today or future dates.");
+            return;
+        }
+
+        const newTask = {
+            name: document.getElementById("taskName").value,
+            date: taskDate,
+            time: document.getElementById("taskTime").value,
+            duration: document.getElementById("taskDuration").value,
+            completed: false
+        };
+
+        tasks.push(newTask);
+        saveTasks();
+
+        selectedDate = newTask.date;
+        currentDate = new Date(selectedDate + "T00:00:00");
+
+        this.reset();
+        closeModal();
+        renderCalendar();
+        renderTasks();
+    });
+
+    renderCalendar();
+    renderTasks();
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+</body></html>
