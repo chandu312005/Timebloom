@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Time Bloom</title>
+
+    <style>
+       main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            background-image: url('images/header.jpg');
+            background-size: cover;
+            margin-bottom: 20px;
+        }
+        button {
+            border-radius: 10px;
+            background-color: #894cbc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            width: 150px; 
+            font-size: 16px;
+        }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            margin: 5px 0;
+            border: none;
+            border-radius: 5px;
+            outline: none;
+        }
+        .input-flow {
+            display: flex;
+            align-items: center;
+            border: 1px solid gray;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+       
+        
+    </style>
+</head>
+<body>
+    <!--logo and project name-->
+    <Header>
+      <img src="images/logo1.png" alt="TimeBloom logo" width="500px" height="200px">
+    </Header>
+     <h2 style="text-align: center; color: #894cbc; font-family: Arial, sans-serif;">Welcome to TimeBloom!</h2>
+    <!--login and registration forms-->
+     <main>
+    
+
+        <!-- Login and Register Card -->
+      <section id="right-section" style="padding-left: 40px;">
+          <div style="width: 500px; padding: 20px; border: 1px solid #ccc; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+         <!-- Tabs -->
+         <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+            <button type="button" onclick="showForm('login')">Login</button>
+            <button type="button" onclick="showForm('register')">Register</button>
+         </div>
+
+         <!-- Login Form -->
+         <form id="login" style="display: block;">
+           <div class="input-flow"> 
+            <img src="images/userimage.webp" alt="User Icon" width="20px" height="10px">
+            <input type="text" id="Username" placeholder="Username / Email" required>
+            </div>
+            
+            <div class="input-flow">
+                <img src="images/lock.webp" alt="lock Icon" width="20px" height="10px">
+            <input type="password" id="Password" placeholder="Password" required>
+           </div>
+
+            <button type="submit" >Login →</button>
+
+            <p style="text-align: center;">
+                Don't have an account? <a href="#register" style="color: #894cbc; text-decoration: underline;">Register</a>
+            </p>
+         </form>
+         </div>
+
+         <div style="width: 500px; padding: 20px; border: 1px solid #ccc; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); margin-top: 20px;"  >
+          <!-- Register Form -->
+          <form id="register" style="display: none;">
+              <div class="input-flow">
+                <img src="images/userimage.webp" alt="User Icon" width="35px" height="20px">
+                <input type="text"  id="Register Username" placeholder="Register Username" required>
+              </div>
+
+             <div class="input-flow">
+                <img src="images/emailimage.webp" alt="Email Icon" width="20px" height="10px">
+                <input type="email" id="Email" placeholder="Email" required>
+             </div>
+
+             <div class="input-flow">
+               <img src="images/lock.webp" alt="lock Icon" width="20px" height="10px">
+               <input type="password"  id="Register Password" placeholder="Register Password" required>
+             </div>
+             <div class="input-flow">
+                <img src="images/lock.webp" alt="lock Icon" width="20px" height="10px">
+                <input type="password" id="Confirm Password" placeholder="Confirm Password" required>
+             </div>
+             <button type="submit" >Register →</button>
+
+             <p>Already have an account? <a href="#login">Login</a></p>
+            </form>
+        </div>
+    </section>
+    <section id="left-section" style="flex: 1; display: flex; justify-content: center; align-items: center; padding-right: 40px;">
+      <video autoplay muted loop playsinline style="width: 100%; height: 300px; padding-right: 40px; border-radius: 10px; ">
+         <source src="video/TimeBloom_footer.mp4" type="video/mp4">
+      </video>
+    </section>
+</main>
+
+
+</body>
+</html>
